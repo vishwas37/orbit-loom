@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08131e">
+  <meta name="description" content="Draw a flower with straight lines. An interactive studio for circular motion and generative art.">
+  <title>Orbit Loom · A study in circular motion</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="loom.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img alt="" src="mark.svg">Orbit <i>Loom</i></h1>
+    <button id="notes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg>Field notes</button>
+    <button class="solid" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save print</button>
+  </header>
+  <main>
+    <section class="stage" aria-label="Drawing">
+      <div class="paper">
+        <div class="caption"><small id="figure"></small><h2 id="name"></h2></div>
+        <small id="folds"></small>
+        <div class="art">
+          <canvas id="weave" role="img"></canvas>
+          <canvas id="actors" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" class="solid" aria-label="Play weaving animation">
+          <svg viewBox="0 0 24 24"><path id="playIcon" fill="currentColor" d="M7 4v16l12-8z"/></svg>
+        </button>
+        <input type="range" min="0" max="1200" value="1200" id="time" aria-label="Threads drawn">
+        <output for="time" id="count"></output>
+        <button id="speed" aria-label="Change playback speed">1×</button>
+        <button id="finish" title="Finish drawing" aria-label="Finish drawing">
+          <svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg>
+        </button>
+      </div>
+    </section>
+    <aside aria-label="Pattern controls">
+      <div class="row">
+        <h3>Collection</h3>
+        <button id="random"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3 3 3-3-3-3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Surprise me</button>
+      </div>
+      <div id="plates"></div>
+      <hr>
+      <h3>Revolutions</h3>
+      <div class="turns">
+        <div><label for="inner">Inner orbit</label>
+          <div class="step"><button data-step="-1" aria-label="Decrease inner turns">−</button><input type="number" id="inner" min="1" max="24" inputmode="numeric"><button data-step="1" aria-label="Increase inner turns">+</button></div>
+        </div>
+        <span aria-hidden="true">∶</span>
+        <div><label for="outer">Outer orbit</label>
+          <div class="step"><button data-step="-1" aria-label="Decrease outer turns">−</button><input type="number" id="outer" min="1" max="24" inputmode="numeric"><button data-step="1" aria-label="Increase outer turns">+</button></div>
+        </div>
+      </div>
+      <label class="row reverse">Reverse inner orbit<input id="reverse" type="checkbox" role="switch"></label>
+      <div class="row"><label for="radius">Inner radius</label><output for="radius" id="radiusValue"></output></div>
+      <input type="range" min="10" max="95" id="radius">
+      <div class="row"><label for="threads">Threads</label><output for="threads" id="threadsValue"></output></div>
+      <input type="range" min="120" max="2400" step="60" id="threads">
+      <hr>
+      <div class="row"><h3>Thread colour</h3><span id="inkName"></span></div>
+      <div id="inks"></div>
+      <button id="share"><svg viewBox="0 0 24 24"><path d="M10 14l4-4m-6 0-3 3a4.24 4.24 0 0 0 6 6l3-3m2-2 3-3a4.24 4.24 0 0 0-6-6l-3 3"/></svg><span aria-live="polite">Copy pattern link</span></button>
+    </aside>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><button aria-label="Close field notes">×</button></form>
+    <small>Orbit Loom &nbsp; / &nbsp; Field notes</small>
+    <h2 id="guideTitle">Where did the curves come from?</h2>
+    <p>Every thread is straight. Press play and watch the two dots. Each time the clock ticks, the loom stretches a thread between them. Where neighbouring threads bunch together, your eye finds a curve.</p>
+    <p id="finding"></p>
+    <p><b>Try an experiment.</b> Choose the first plate, Venus rose. Set the inner orbit to 12 and leave the outer at 8. The pair repeats after just 3 and 2 turns. Now change 12 to 13. Count the petals.</p>
+    <p>The orbits are imaginary circles with adjustable speeds. The loom draws one full repeating cycle. Drag the timeline to pause anywhere. Save print captures just the threads drawn so far, at 3,200 × 3,200 pixels. A link restores the whole pattern.</p>
+    <a href="https://github.com/vishwas37/orbit-loom">Explore the source on GitHub ↗</a>
+  </dialog>
+  <noscript>Enable JavaScript to draw the orbits.</noscript>
+</body>
+</html>
